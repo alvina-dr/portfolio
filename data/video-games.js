@@ -81,14 +81,6 @@ const videoGameDatas =
         "description":"Diver Down is the result of my third EMMI Jam (a jam that we organise between MMI and the ENSEIRB which is an engineer school in Bordeaux). We had a team of five and were two devs, which allowed me to focus on the graphic side of the game."
     }, 
     {
-        "name" : "QATP",
-        "image1": "/img/video-games/qatp.jpg",
-        "link": "video-games/qatp.html",
-        "filter-type": "jam",
-        "tags": ["2023 📆"],
-        "description":'In april 2023, I had the chance to take part in the Laval Virtual, a huge virtual/augmented reality event in Europe. Encouraged by our teachers back in Tarbes, we participated to the student limited time competition (fancy name for hackathon). We were against ten other teams from schools all around the world and had to conceive a whole experience / game / application in 30 hours on the theme of "Collaborative XR for industry". A secondary theme per team was also assigned and ours was "Traceabilty".'
-    }, 
-    {
         "name" : "EBA Effects",
         "image1": "/img/video-games/eba-effect.jpg",
         "link": "video-games/eba-effect.html",
