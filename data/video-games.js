@@ -111,13 +111,13 @@ const videoGameDatas =
         "filter-type": "work",
         "tags": ["2022 📆", "Blanket Games"],
         "description":"When I started my internship at TavroxGames I first worked on the prototype of a game named Protectors of pomelo. It's a tower defense game on the theme of Polynesian islands in the Pacific."
-    },   
-    {
-        "name" : "Pokemon memory",
-        "image1": "/img/video-games/pokemon-memory.jpg",
-        "link": "video-games/pokemon-memory.html",
-        "filter-type": "school",
-        "tags": ["2021 📆"],
-        "description":"In November 2021, we had a React workshop during my DHE. As I already had learned a bit of JS thanks to freeCodeCamp, I decided to realise a pokemon memory with my partner."
-    },
+    }
+    // {
+    //     "name" : "Pokemon memory",
+    //     "image1": "/img/video-games/pokemon-memory.jpg",
+    //     "link": "video-games/pokemon-memory.html",
+    //     "filter-type": "school",
+    //     "tags": ["2021 📆"],
+    //     "description":"In November 2021, we had a React workshop during my DHE. As I already had learned a bit of JS thanks to freeCodeCamp, I decided to realise a pokemon memory with my partner."
+    // },
 ]
