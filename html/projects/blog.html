@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alvina DR | Blog</title>
+
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/page-specific-project.css" />
+    <link rel="stylesheet" href="/css/page-video-game.css" />
+    <link rel="stylesheet" href="/css/pointer.css" />
+    <link rel="stylesheet" href="/css/scroll-text.css" />
+    <link rel="stylesheet" href="/css/text.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div class="cursor-default cursor-hidden"></div>
+    <div class="cursor-follow"></div>
+    <div class="mail-div" id="text-cursor">
+      <p id="text-to-copy">Have a look•Have a look•</p>
+    </div>
+
+    <navbar id="navbar"></navbar>
+
+    <div class="grid"></div>
+    <section id="landing-section" style="width: 75%;">
+      <h1>BLOG</h1>
+    </section>
+
+    <!------------------------------------------------------ VIDEO GAME -------------------------------------------->
+
+    <!-- <div class="div-row" id="filter-btn-container" style="justify-content: flex-start; width: 75%;">
+      <a class="btn1 filter-active-btn" onclick="filterSelection('all')">ALL</a>
+      <a class="btn1" onclick="filterSelection('technical')">TECHNICAL</a>
+      <a class="btn1" onclick="filterSelection('work')">WORK</a>
+      <a class="btn1" onclick="filterSelection('school')">SCHOOL</a>
+      <a class="btn1" onclick="filterSelection('jam')">JAM</a>
+      <a class="btn1" onclick="filterSelection('prototype')">SOLO DEV</a>
+    </div> -->
+    <!-- <br /> -->
+    <section id="blog-section" class="div-row">
+      <div class="div-column" id="blog-container" style="width: 100%;">
+        <template id="article-row">
+          <a class="div-row video-game-row text-zone" href="/html/projects/video-games/saudade.html">
+            <div class="vgr-image-container">
+              <img class="video-game-card-img text-zone" src="/img/video-games/saudade.jpg" id="0">
+            </div>
+            <div class="vgr-text-column div-column" style="margin-left: 20px;">
+              <h3>Saudade</h3>
+              <p>For this project we had no engine, just a library (NextAPI) given by Ubisoft that allowed us to display sprites, read inputs and play sounds in a window. This was a solo project done in a few months, only working in the evening and the weekend (all sounds and music are done by Mael Heurard though, big thanks to him).</p>
+              <div class="div-row tag-list" style="justify-content: left; margin: 0; margin-left: 10px;"></div>
+            </div>
+          </a>
+        </template>
+      </div>
+    </section>
+
+    <footer id="footer"></footer>
+    
+    <script src="/data/blog-articles.js"></script>
+    <script src="/js/blog-system.js"></script>
+    <script src="/js/mouse-cursor.js"></script>
+    <!-- <script src="/js/filter-games.js"></script> -->
+    <script src="/js/circle-text.js"></script>
+    <script src="/js/components/navbar.js"></script>
+    <script src="/js/components/footer.js"></script>  
+  </body>
+</html>

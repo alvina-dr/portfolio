@@ -30,20 +30,21 @@
 
     <section id="blog-section" class="div-row">
         <div class="div-column">
-            <p id="hashtags"><b>2024</b> <b>Unity</b> <b>Wwise</b></p>
-            <h3>The pitch</h3>
-            <p>Link to my <a class="link-in-text" href="https://drive.google.com/file/d/1sQOz81p_tzF_wwqsDyKOMH7eDjz9UlvM/view?usp=sharing" target="_blank" >initial pitch for the administration</a>.</p>
-            <div class="div-row" style="width: 100%;">
+            <p id="hashtags"></p>
+            <!-- <h3>The pitch</h3> -->
+            <!-- <p>Link to my <a class="link-in-text" href="https://drive.google.com/file/d/1sQOz81p_tzF_wwqsDyKOMH7eDjz9UlvM/view?usp=sharing" target="_blank" >initial pitch for the administration</a>.</p> -->
+            <!-- <div class="div-row" style="width: 100%;">
                 <img src="/img/video-games/saudade/saudade-idea.jpg" style="width: 100%; margin-bottom: 0;"> 
             </div><br>
             <div class="div-row" style="width: 100%;">
                 <img src="/img/video-games/saudade/saudade-gameplay-example.jpg" style="width: 100%; margin-bottom: 0;"> 
-            </div><br>
+            </div><br> -->
+            <iframe id="same-origin-iframe"  style="margin:10px 0 20px 0;" src="https://docs.google.com/presentation/d/e/2PACX-1vQf0kM10bz6GUj1_3jXL9cMYnW9IQfxcy7dnaioOuX-o7A86Vu5Q_Ee2WfEoW0Zx-nbtYXbjpDOr3zV/pubembed?start=false&loop=false&delayms=10000" frameborder="0" width="100%" allowfullscreen="true" mozallowfullscreen="true" webkitallowfullscreen="true"></iframe>
             <p>The story of Saudade was heavily <span class="text-highlight">inspired by my grandfather's life</span>. He grew up in <span class="text-highlight">Portugal, but had to come to France at the age of 17</span>. That's also where the name of the game <span class="text-highlight">"Saudade"</span> comes from. It's a <span class="text-highlight">portuguese word that's not easily translated in french</span> but means something along the lines of : <span class="text-highlight">"Deep nostalgic longing for someone or something absent, infused with a melancholic awareness that it may never return"</span>. </p>
             <p>This story is about having to leave your own country and miss it from afar. But it's also about <span class="text-highlight">paving your own way, tracing your path</span> - just like the player will do during the game - and <span class="text-highlight">missing home / thinking about what home is to you</span>.</p>
 
-
-            <h3>Actual game</h3>
+            <h3>School project</h3>
+            <p>I pitched this game as a second year project (<a class="link-in-text" href="https://drive.google.com/file/d/1sQOz81p_tzF_wwqsDyKOMH7eDjz9UlvM/view?usp=sharing" target="_blank" >original pitch here</a> obviously a lot has changed since)</p>
             <p>The team decided to <span class="text-highlight">lean into this direction</span> and actually make the <span class="text-highlight">game take place in Portugal</span>. There was a heavy research work done on the post Second World War period (during which Portugal was under a dictatorship). </p>
             <p>So the game is actually <span class="text-highlight">about Ernestina, an old lady who returns to her childhood memories in Portugal</span>. <span class="text-highlight">Each memory is a loop that lasts a few minutes</span> during which the player will re-explore Ernestina's past and her native country. They will need to <span class="text-highlight">interact and modify the environment to make their next loop more efficient</span>. "Awaken buried moments, nostalgic emotions, and forgotten secrets to find the person you were".</p>
             <p>Our first presentation of the project :</p>
@@ -60,10 +61,6 @@
             <div class="div-row" style="width: 100%; height: 30rem; margin-bottom: 1rem;">
                 <iframe width="100%" height="100%" src="https://www.youtube.com/embed/eQMBsslZIps?si=fVqIO33DalenSxU3" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
             </div>
-            <h3>Level system</h3>
-            <p>Explanation incoming. Level loader and spawn.</p>
-            <h3>Save system</h3>
-            <p>Explanation incoming. We have to save the player modifications to the environment.</p>
         </div>
 
         <div class="div-column">
@@ -84,6 +81,17 @@
 
     <footer id="footer"></footer>
 
+    <script>
+        const iframe = document.getElementById('same-origin-iframe');
+        iframe.style.height = `${iframe.clientWidth * 1080 / 1770}px`;
+
+        window.onresize = resize;
+
+        function resize() {
+            iframe.style.height = `${iframe.clientWidth * 1080 / 1770}px`;
+        }
+    </script>
+
     <script src="/data/video-games.js"></script>
     <script src="/js/vg-template.js"></script>
     <script src="/js/mouse-cursor.js"></script>
@@ -91,4 +99,5 @@
     <script src="/js/components/footer.js"></script>
     <script src="/js/components/other-projects.js"></script>
     <script src="/js/next-vg.js"></script>
+    <script>FillTemplate("Saudade");</script>
 </html>

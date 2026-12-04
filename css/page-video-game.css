@@ -75,16 +75,6 @@
   transform: scale(110%);
 }
 
-.technical-tag::after 
-{
-  background-color: var(--background-color);
-}
-
-.steam-tag::after 
-{
-  background-color: #e88585;
-}
-
 .tag-list 
 {
   height: 22px;

@@ -146,6 +146,16 @@ b::after {
   box-shadow: 0 3px var(--dark-color);
 }
 
+.technical-tag::after 
+{
+  background-color: var(--background-color);
+}
+
+.steam-tag::after 
+{
+  background-color: #e88585;
+}
+
 .text-highlight {
   font-weight: bold;
   background-color: var(--secondary-color);
