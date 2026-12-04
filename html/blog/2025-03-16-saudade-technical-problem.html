@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alvina DR | Saudade - Technical Problem Analysis</title>
+
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/text.css">
+    <link rel="stylesheet" href="/css/page-specific-project.css">
+    <link rel="stylesheet" href="/css/pointer.css">
+    <link rel="stylesheet" href="/css/blog.css">
+    <link rel="stylesheet" href="/css/project-window.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="cursor-default cursor-hidden"></div>
+    <div class="cursor-follow"></div>
+
+    <div class="grid grid-header"></div>
+
+    <navbar id="navbar"></navbar>  
+    
+    <div class="grid grid-blog"></div>
+    <section id="landing-blog-section">
+        <h1>Saudade - Technical problem analysis</h1>
+    </section>
+
+    <section id="blog-section" class="div-row">
+        <div class="div-column">
+            <p><b>2025 📆</b> <b>Unity</b> <b>Prototyping</b></p>
+
+            <div class="div-row" style="width: 100%; height: 30rem; margin-bottom: 1rem;">
+                <iframe width="100%" height="100%" src="https://www.youtube.com/embed/eQMBsslZIps?si=qtZQOARnZdzxJVa9" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+
+            <div class="div-row" style="width: 100%;">
+                <div style="width: 64%;">
+                    <p>For Saudade we were working with Unity 6000.0.21f1.</p>
+                    <p>The goal for us was to make level design easier and keep all blocks aligned onto a grid. We determined that we needed three main tools : an eraser, a pencil (to place a single block) and a rectangle tool (to place big chunks of blocks at once).</p>
+                    <p>Since we wanted anyone to be able to add new types of blocks quickly, I created a ScriptableObject named “Tool3DGrid_Tilemap” which contains a list of GameObject (each GameObject will be considered as a tile).</p>
+                    <p>To make the tool as reusable on other projects as possible, we chose not to use any custom script from Saudade in the code of the tool, hence why we chose to use GameObjects.</p>
+                    <p>I wanted the tool to have it’s own window so I had to look into the EditorWindow (<a class="link-in-text" href="https://docs.unity3d.com/6000.0/Documentation/ScriptReference/EditorWindow.html" target="_blank">Scripting API: EditorWindow</a>) system. It also works with the new <a class="link-in-text" href="https://docs.unity3d.com/Manual/UIElements.html" target="_blank">Unity UI Toolkit</a> but it wasn’t necessary in our case, so we didn’t get to experiment with it. To open the tool you need to go into Window/UI Toolkit/Tool3DGrid_EditorWindow.</p>
+                </div>
+                <div style="width: 34%;">
+                    <img src="/img/blog/saudade-technical-problem/image7.png" style="width: 100%; margin: 0; height: auto; object-fit: cover;">
+                    <p><i>Tool3DGrid_Tilemap appearance in Unity</i></p>
+                </div>
+            </div> 
+            <p style="margin-bottom: 0;">To present all the available “blocks” in a grid, I made the <code>GenerateTilemapMenu()</code> function : <a class="link-in-text" href="https://github.com/alvina-dr/tool-3d-grid/blob/main/Tool3DGrid_EditorWindow.cs#L465" target="_blank">https://github.com/alvina-dr/tool-3d-grid/blob/main/Tool3DGrid_EditorWindow.cs#L465</a></p>
+            <script src="https://emgithub.com/embed-v2.js?target=https%3A%2F%2Fgithub.com%2Falvina-dr%2Ftool-3d-grid%2Fblob%2Fmain%2FTool3DGrid_EditorWindow.cs%23L465-L494&style=agate&type=code&showBorder=on&showLineNumbers=on&showCopy=on"></script>
+            <p >Unity takes a little bit of time to load the preview of the prefabs, so I added a while loop to wait until we get the preview or we’ve tested a certain (subjectively chosen) number - to avoid completely blocking the engine if there’s a problem with a preview for example.</p>
+            <p>Whether we are in paint or rectangle mode, there’s always a preview of the current selected block when the mouse hovers over the scene panel. This preview is instantiated in the <code>PreviewPrefabInWorld()</code> function. In the future, it would be nice to differentiate the appearance of previews from the actual built GameObject. It might help level designers to understand better where the preview is (would be more user friendly in general).</p>
+            <img src="/img/blog/saudade-technical-problem/tool-preview.png" style="width: 100%; margin: 0; height: auto; object-fit: cover;"><br>
+
+            <p style="margin-bottom: 0;">To see the <code>PreviewPrefabInWorld()</code> function on github : <a class="link-in-text" href="https://github.com/alvina-dr/tool-3d-grid/blob/main/Tool3DGrid_EditorWindow.cs#L421" target="_blank">https://github.com/alvina-dr/tool-3d-grid/blob/main/Tool3DGrid_EditorWindow.cs#L421</a></p>
+            <script src="https://emgithub.com/embed-v2.js?target=https%3A%2F%2Fgithub.com%2Falvina-dr%2Ftool-3d-grid%2Fblob%2Fmain%2FTool3DGrid_EditorWindow.cs%23L421-L463&style=agate&type=code&showBorder=on&showLineNumbers=on&showCopy=on"></script>
+            <p>An important thing to note is that we used <code>(GameObject)PrefabUtility.InstantiatePrefab(CurrentObject)</code> to instantiate GameObjects in the scene while the game is not in play AND keep them as a prefab. Unlike the <code>Instantiate(CurrentObject)</code> line which would have instantiated them as a cloned instantiated version of the prefab (it would have caused problems down the line everytime we wanted to modify a block’s prefab for example).</p>
+            <p style="margin-bottom: 0;">Another point to take into account, was collision with the preview. We are using <code>Physics.Raycast</code> to determine where the cursor points in the scene, but the preview when instantiated also has a collider which means that we get a weird bug where the preview gets closer and closer to the camera. To avoid that, we decided to change the layer of the preview to “Ignore Raycast” using <code>SetGameLayerRecursive()</code> : <a class="link-in-text" href="https://github.com/alvina-dr/tool-3d-grid/blob/main/Tool3DGrid_EditorWindow.cs#L512" target="_blank">https://github.com/alvina-dr/tool-3d-grid/blob/main/Tool3DGrid_EditorWindow.cs#L512</a></p>
+            <script src="https://emgithub.com/embed-v2.js?target=https%3A%2F%2Fgithub.com%2Falvina-dr%2Ftool-3d-grid%2Fblob%2Fmain%2FTool3DGrid_EditorWindow.cs%23L512-L519&style=agate&type=code&showBorder=on&showLineNumbers=on&showCopy=on"></script>
+            <p style="margin-bottom: 0;">From showing the preview to actually building the block into the environment there was only one step. All you have to do is instantiate the chosen prefab at the preview’s position and rotation. We chose to instantiate a brand new prefab to avoid messing with the layers that we changed for the preview by trying to change them back to what they were (some were default, others were specific to Audio, etc…). This takes place in the <code>Build()</code> function :  <a class="link-in-text" href="https://github.com/alvina-dr/tool-3d-grid/blob/main/Tool3DGrid_EditorWindow.cs#L258" target="_blank">https://github.com/alvina-dr/tool-3d-grid/blob/main/Tool3DGrid_EditorWindow.cs#L258</a></p>
+            <script src="https://emgithub.com/embed-v2.js?target=https%3A%2F%2Fgithub.com%2Falvina-dr%2Ftool-3d-grid%2Fblob%2Fmain%2FTool3DGrid_EditorWindow.cs%23L258-L268&style=agate&type=code&showBorder=on&showLineNumbers=on&showCopy=on"></script>
+            <p>The line <code>Undo.RegisterCreatedObjectUndo(instance, "Created go")</code> allows us to use Ctrl + Z after building the block to remove it.</p>
+            <p>And that’s basically it for the pencil tool. But designing the rectangle tool was a little bit more complex.</p>
+            <p>The rectangle tool can be divided into three functions : the <code>PreviewRectangle()</code> function, the <code>BuildRectangle()</code> function and the <code>StartRectangle()</code> function. What happens is that when the user clicks somewhere, we register a collision point, just like the pencil. That’s the start of our rectangle (when we call <code>StartRectangle()</code>).</p>
+            <p>Then the user can drag their mouse around the scene (without releasing the mouse button) and they will be able to see a preview rectangle that goes from the start of their rectangle to the current point that their mouse points to. Until the mouse button is released, the appearance of this rectangle is managed in <code>PreviewRectangle()</code>. The difference for this second part is that we don’t use the classical <code>Physics.Raycast</code> but the <code>Plane.Raycast</code> (<a class="link-in-text" href="https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Plane.Raycast.html" target="_blank">Scripting API: Plane.Raycast</a>). Our rectangle will always be on the XZ plane that we define in StartRectangle().</p>
+            <p>When the user releases the mouse button, the rectangle is built through the <code>BuildRectangleFunction()</code>. Just like in the <code>PreviewPrefabInWorld()</code> function, we instantiate brand new prefabs and delete the preview ones.</p>
+            <p style="margin-bottom: 0;"><code>StartRectangle()</code> : <a class="link-in-text" href="https://github.com/alvina-dr/tool-3d-grid/blob/main/Tool3DGrid_EditorWindow.cs#L270" target="_blank">https://github.com/alvina-dr/tool-3d-grid/blob/main/Tool3DGrid_EditorWindow.cs#L270</a></p>
+            <script src="https://emgithub.com/embed-v2.js?target=https%3A%2F%2Fgithub.com%2Falvina-dr%2Ftool-3d-grid%2Fblob%2Fmain%2FTool3DGrid_EditorWindow.cs%23L270-L293&style=agate&type=code&showBorder=on&showLineNumbers=on&showCopy=on"></script>
+            <p style="margin-bottom: 0;"><code>PreviewRectangle()</code> : <a class="link-in-text" href="https://github.com/alvina-dr/tool-3d-grid/blob/main/Tool3DGrid_EditorWindow.cs#L295" target="_blank">https://github.com/alvina-dr/tool-3d-grid/blob/main/Tool3DGrid_EditorWindow.cs#L295</a></p>
+            <script src="https://emgithub.com/embed-v2.js?target=https%3A%2F%2Fgithub.com%2Falvina-dr%2Ftool-3d-grid%2Fblob%2Fmain%2FTool3DGrid_EditorWindow.cs%23L295-L385&style=agate&type=code&showBorder=on&showLineNumbers=on&showCopy=on"></script>
+            <p style="margin-bottom: 0;"><code>BuildRectangle()</code> : <a class="link-in-text" href="https://github.com/alvina-dr/tool-3d-grid/blob/main/Tool3DGrid_EditorWindow.cs#L387" target="_blank">https://github.com/alvina-dr/tool-3d-grid/blob/main/Tool3DGrid_EditorWindow.cs#L387</a></p>
+            <script src="https://emgithub.com/embed-v2.js?target=https%3A%2F%2Fgithub.com%2Falvina-dr%2Ftool-3d-grid%2Fblob%2Fmain%2FTool3DGrid_EditorWindow.cs%23L387-L406&style=agate&type=code&showBorder=on&showLineNumbers=on&showCopy=on"></script>
+            <p>We also had to improve the performance of the rectangle tool because it was making our level designer’s computer crash. Sometimes the difference of size of the rectangle between two frames was so big that Unity needed to instantiate many previews and the computer just couldn’t do it. To solve that, I made an int variable called “maxPrefabInstantiation” that we can change depending on the computer. It puts a limit on the number of prefab that the program will instantiate at the given frame (so if the rectangle is really big, it might take a few seconds for the whole rectangle to appear).</p>
+            <p><i>For now this does the work, but during my tests I saw numbers that weren’t logical with the rectangles we wanted to draw. It seemed like the collision point with the XZ plane wasn’t what it should have been and was instead indicated as really far away - which would explain why we sometimes had crashes on small rectangles yet the fix keeps the computer from crashing.</i></p>
+            <p>Finally the erase tool. It’s a very simple tool that calls the <code>Erase()</code> function on click. With a <code>Physics.Raycast</code>, we detect a collision and delete the object responsible for that collision.</p>
+            <p style="margin-bottom: 0;"><a class="link-in-text" href="https://github.com/alvina-dr/tool-3d-grid/blob/main/Tool3DGrid_EditorWindow.cs#L409" target="_blank">https://github.com/alvina-dr/tool-3d-grid/blob/main/Tool3DGrid_EditorWindow.cs#L409</a></p>
+            <script src="https://emgithub.com/embed-v2.js?target=https%3A%2F%2Fgithub.com%2Falvina-dr%2Ftool-3d-grid%2Fblob%2Fmain%2FTool3DGrid_EditorWindow.cs%23L409-L418&style=agate&type=code&showBorder=on&showLineNumbers=on&showCopy=on"></script>
+            <p>The problem with that is that sometimes the collider is a child of the prefab of the block. So we might be deleting the child of a dirt block and leaving an empty parent somewhere in the scene. Or if the block has several colliders, we are only destroying a part of it. In any case there’s a real flaw with the erase tool (if we want to be organised). It’s a possible improvement that I will be looking into in the future.</p>
+            <p>The line <code>Undo.DestroyObjectImmediate(hit.transform.gameObject)</code> allows us to reverse the deletion of an object.</p>
+            <p>We also added a few shortcuts (for example [T] allows the user to rotate the preview on the Y axis and [R] + mouse click erases the targeted object).</p>
+            <p>There are lots of improvements that could be made to this tool, but ultimately, the goal was to make a game, so we had to make choices between what was making the whole team gain time and what was making us - programmers - lose too much. I think we got the balance pretty right and it’s a good enough base for the future !</p>
+        </div>
+        
+        <div class="div-column">
+            <div class="project-window2" href="./html/index/jeu_video.html" style="height: fit-content; margin: 0;">
+                <div class="project-window-navbar">
+                    <p class="project-window-title" id="project-id">SEE MORE</p>
+                </div>
+                <div class="project-window-content" style="margin-top: 40px; width: fit-content; display: flex; flex-direction: column;">
+                    <a class="external-link" href="https://github.com/alvina-dr/tool-3d-grid" target="_blank">Github tool repository</a>
+                </div>
+            </div>
+            <div style="margin-top: 1rem;">
+            </div>
+        </div>
+    </section>
+
+    <section class="div-row other-projects" id="other-projects"></section>
+
+    <footer id="footer"></footer>
+
+    <script src="/data/video-games.js"></script>
+    <script src="/js/vg-template.js"></script>
+    <script src="/js/mouse-cursor.js"></script>
+    <script src="/js/components/navbar.js"></script>
+    <script src="/js/components/footer.js"></script>
+    <script src="/js/components/other-projects.js"></script>
+    <script src="/js/next-vg.js"></script>
+</body>
+</html>

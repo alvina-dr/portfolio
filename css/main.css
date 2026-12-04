@@ -186,3 +186,8 @@ button:hover {
     padding: 16px 16px 12px 12px;
     background-color: rgb(237, 245, 251);
 }
+
+code 
+{
+    background-color: rgb(237, 245, 251);
+}
