@@ -85,7 +85,7 @@ const videoGameDatas =
         "image1": "/img/video-games/eba-effect.jpg",
         "link": "video-games/eba-effect.html",
         "filter-type": "school technical",
-        "tags": ["2022-2023 📆", "Virtual Reality ", "Technical"],
+        "tags": ["2022-2023 📆", "Virtual Reality", "Technical"],
         "description":"EBA Effects is a VR game inspired by Elite Beat Agents. We had five weeks spreaded from October to November 2022 to create it. Our team of four was composed of a level/game designer, a sound/music designer, a 3D artist and myself who worked on the programming side of the game."
     },  
     {
