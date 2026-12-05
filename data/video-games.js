@@ -21,7 +21,7 @@ const videoGameDatas =
         "image1": "/img/video-games/saudade.jpg",
         "link": "video-games/saudade.html",
         "filter-type": "school technical",
-        "tags": ["2024-2026 📆", "Wwise 🎵", "Steam 🤖", "Technical"],
+        "tags": ["2024-2026 📆", "Wwise 🎵", "Indie developer", "Steam 🤖", "Technical"],
         "description": "Explore your home village in Portugal and rediscover your past... Time is up! Start again, create shortcuts and explore deeper and deeper in your memories to fulfill your childhood dream."
     }, 
     {
